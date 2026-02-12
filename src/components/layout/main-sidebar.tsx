@@ -8,13 +8,14 @@ import {
   SidebarMenuItem,
   SidebarFooter,
 } from "@/components/ui/sidebar";
-import { Feather, LayoutDashboard, Settings, Wallet } from "lucide-react";
+import { Feather, LayoutDashboard, Settings, Target, Wallet } from "lucide-react";
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 
 const menuItems = [
     { href: '/', icon: LayoutDashboard, label: 'Dashboard' },
     { href: '/budgets', icon: Wallet, label: 'Budgets' },
+    { href: '/goals', icon: Target, label: 'Goals' },
     { href: '/settings', icon: Settings, label: 'Settings' },
 ];
 

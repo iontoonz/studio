@@ -35,3 +35,12 @@ export type Budget = {
   limit: number;
   spent: number;
 };
+
+export type Goal = {
+  id: string;
+  name: string;
+  targetAmount: number;
+  currentAmount: number;
+  targetDate: string;
+  icon: keyof typeof import('lucide-react');
+};
