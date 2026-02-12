@@ -1,4 +1,4 @@
-import type { Transaction, Category } from './types';
+import type { Transaction, Category, Budget } from './types';
 
 export const transactions: Transaction[] = [
   {
@@ -52,4 +52,15 @@ export const transactions: Transaction[] = [
   },
 ];
 
+export const budgets: Budget[] = [
+    { id: '1', category: 'Groceries', limit: 400, spent: 85.4 },
+    { id: '2', category: 'Food', limit: 200, spent: 62.5 },
+    { id: '3', category: 'Transport', limit: 150, spent: 45.0 },
+    { id: '4', category: 'Entertainment', limit: 100, spent: 15.99 },
+    { id: '5', category: 'Utilities', limit: 150, spent: 75.0 },
+    { id: '6', category: 'Shopping', limit: 300, spent: 150.25 },
+    { id: '7', category: 'Other', limit: 100, spent: 0 },
+];
+
 export const totalSpent = transactions.reduce((sum, t) => sum + t.amount, 0);
+export const totalBudget = budgets.reduce((sum, b) => sum + b.limit, 0);

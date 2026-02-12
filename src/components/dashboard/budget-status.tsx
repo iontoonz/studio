@@ -5,29 +5,20 @@ import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import { CategoryIcon } from "../icons/category-icon";
 import { AlertCircle, Loader2 } from "lucide-react";
-import { useUser } from "@/firebase/auth/use-user";
-import { useCollection } from "@/firebase/firestore/use-collection";
 import type { Budget } from "@/lib/types";
-import { collection, query, Firestore } from "firebase/firestore";
-import { useFirestore } from "@/firebase";
 import React from "react";
 import Link from "next/link";
 import { Button } from "../ui/button";
-
-const BudgetsCollection = (db: Firestore, userId: string) => {
-    return query(collection(db, `users/${userId}/budgets`));
-}
+import { budgets } from "@/lib/data";
 
 export default function BudgetStatus() {
-  const { user, isLoading: isUserLoading } = useUser();
-  const db = useFirestore();
+  const [isLoading, setIsLoading] = React.useState(true);
 
-  const budgetsQuery = React.useMemo(() => {
-    if (!db || !user) return null;
-    return BudgetsCollection(db, user.uid);
-  }, [db, user]);
-
-  const { data: budgets, isLoading: isBudgetsLoading } = useCollection<Budget>(budgetsQuery);
+  React.useEffect(() => {
+    // Simulate loading
+    const timer = setTimeout(() => setIsLoading(false), 500);
+    return () => clearTimeout(timer);
+  }, []);
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat("en-US", {
@@ -35,8 +26,6 @@ export default function BudgetStatus() {
       currency: "USD",
     }).format(amount);
   };
-
-  const isLoading = isUserLoading || isBudgetsLoading;
 
   return (
     <Card>

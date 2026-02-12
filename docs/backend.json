@@ -1,31 +1,5 @@
 {
   "entities": {
-    "userProfile": {
-      "title": "User Profile",
-      "description": "Represents a user's profile information.",
-      "type": "object",
-      "properties": {
-        "uid": {
-          "type": "string",
-          "description": "The user's unique ID."
-        },
-        "email": {
-          "type": "string",
-          "format": "email",
-          "description": "The user's email address."
-        },
-        "displayName": {
-          "type": "string",
-          "description": "The user's display name."
-        },
-        "photoURL": {
-          "type": "string",
-          "format": "uri",
-          "description": "URL of the user's profile picture."
-        }
-      },
-      "required": ["uid", "email"]
-    },
     "budget": {
       "title": "Budget",
       "description": "Represents a monthly budget for a specific category.",
@@ -85,26 +59,7 @@
     }
   },
   "auth": {
-    "providers": ["google.com", "password"]
+    "providers": []
   },
-  "firestore": {
-    "/users/{userId}": {
-      "schema": {
-        "$ref": "#/entities/userProfile"
-      },
-      "description": "Stores user profile information."
-    },
-    "/users/{userId}/budgets/{budgetId}": {
-      "schema": {
-        "$ref": "#/entities/budget"
-      },
-      "description": "Stores individual budget items for a user."
-    },
-    "/users/{userId}/transactions/{transactionId}": {
-      "schema": {
-        "$ref": "#/entities/transaction"
-      },
-      "description": "Stores individual transactions for a user."
-    }
-  }
+  "firestore": {}
 }
