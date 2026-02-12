@@ -2,10 +2,12 @@
 
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { totalSpent, totalBudget } from "@/lib/data";
+import { totalSpent, totalBudget as initialTotalBudget } from "@/lib/data";
 import { DollarSign, PiggyBank, TrendingDown } from "lucide-react";
+import { EditTotalBudgetForm } from "./edit-total-budget-form";
 
 export default function SummaryCards() {
+  const [totalBudget, setTotalBudget] = React.useState(initialTotalBudget);
   const remainingBudget = totalBudget - totalSpent;
 
   const formatCurrency = (amount: number) => {
@@ -20,7 +22,10 @@ export default function SummaryCards() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">Total Budget</CardTitle>
-          <PiggyBank className="h-4 w-4 text-muted-foreground" />
+          <div className="flex items-center gap-2">
+            <EditTotalBudgetForm totalBudget={totalBudget} setTotalBudget={setTotalBudget} />
+            <PiggyBank className="h-4 w-4 text-muted-foreground" />
+          </div>
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">{formatCurrency(totalBudget)}</div>
