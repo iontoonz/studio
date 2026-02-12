@@ -1,5 +1,3 @@
-import type { LucideIcon } from 'lucide-react';
-
 export type Category =
   | 'Groceries'
   | 'Transport'
@@ -32,6 +30,7 @@ export type Transaction = {
 };
 
 export type Budget = {
+  id: string;
   category: Category;
   limit: number;
   spent: number;

@@ -1,5 +1,6 @@
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { AddExpenseForm } from "@/components/dashboard/add-expense-form";
+import { UserNav } from "./user-nav";
 
 export function Header() {
   return (
@@ -7,6 +8,7 @@ export function Header() {
       <SidebarTrigger className="md:hidden" />
       <div className="flex items-center gap-4 ml-auto">
         <AddExpenseForm />
+        <UserNav />
       </div>
     </header>
   );

@@ -1,4 +1,4 @@
-import type { Transaction, Budget, Category } from './types';
+import type { Transaction, Category } from './types';
 
 export const transactions: Transaction[] = [
   {
@@ -52,21 +52,4 @@ export const transactions: Transaction[] = [
   },
 ];
 
-const spentByCategory = transactions.reduce((acc, t) => {
-  if (t.category !== 'Uncategorized') {
-    acc[t.category] = (acc[t.category] || 0) + t.amount;
-  }
-  return acc;
-}, {} as Record<Category, number>);
-
-export const budgets: Budget[] = [
-  { category: 'Groceries', limit: 400, spent: spentByCategory['Groceries'] || 0 },
-  { category: 'Food', limit: 250, spent: spentByCategory['Food'] || 0 },
-  { category: 'Transport', limit: 150, spent: spentByCategory['Transport'] || 0 },
-  { category: 'Shopping', limit: 200, spent: spentByCategory['Shopping'] || 0 },
-  { category: 'Entertainment', limit: 100, spent: spentByCategory['Entertainment'] || 0 },
-  { category: 'Utilities', limit: 150, spent: spentByCategory['Utilities'] || 0 },
-];
-
 export const totalSpent = transactions.reduce((sum, t) => sum + t.amount, 0);
-export const totalBudget = budgets.reduce((sum, b) => sum + b.limit, 0);

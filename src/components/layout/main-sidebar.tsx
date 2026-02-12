@@ -9,36 +9,38 @@ import {
   SidebarFooter,
 } from "@/components/ui/sidebar";
 import { Feather, LayoutDashboard, Settings, Wallet } from "lucide-react";
+import { usePathname } from 'next/navigation';
+import Link from 'next/link';
+
+const menuItems = [
+    { href: '/', icon: LayoutDashboard, label: 'Dashboard' },
+    { href: '/budgets', icon: Wallet, label: 'Budgets' },
+    { href: '/settings', icon: Settings, label: 'Settings' },
+];
 
 export function MainSidebar() {
+  const pathname = usePathname();
+
   return (
     <>
       <SidebarHeader>
-        <div className="inline-flex items-center gap-2">
+        <Link href="/" className="inline-flex items-center gap-2">
             <Feather className="size-8 text-primary" />
             <span className="text-lg font-semibold">VerdeBudget</span>
-        </div>
+        </Link>
       </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton tooltip="Dashboard" isActive>
-              <LayoutDashboard />
-              Dashboard
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton tooltip="Budgets">
-              <Wallet />
-              Budgets
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton tooltip="Settings">
-              <Settings />
-              Settings
-            </SidebarMenuButton>
-          </SidebarMenuItem>
+          {menuItems.map((item) => (
+            <SidebarMenuItem key={item.href}>
+                <Link href={item.href} passHref legacyBehavior>
+                    <SidebarMenuButton tooltip={item.label} isActive={pathname === item.href}>
+                        <item.icon />
+                        {item.label}
+                    </SidebarMenuButton>
+                </Link>
+            </SidebarMenuItem>
+          ))}
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter>
