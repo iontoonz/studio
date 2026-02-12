@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Check, Wand2, X } from "lucide-react";
 import type { Category, Transaction } from "@/lib/types";
 import { CategoryIcon } from '../icons/category-icon';
+import { format } from 'date-fns';
 
 type Suggestion = {
   transactionId: string;
@@ -91,7 +92,7 @@ export default function RecentTransactions() {
                     </Badge>
                   )}
                 </TableCell>
-                <TableCell>{transaction.date.toLocaleDateString()}</TableCell>
+                <TableCell>{format(transaction.date, "PPP")}</TableCell>
                 <TableCell className="text-right">{formatCurrency(transaction.amount)}</TableCell>
               </TableRow>
             ))}
