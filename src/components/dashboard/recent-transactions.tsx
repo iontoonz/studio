@@ -17,6 +17,8 @@ import { Check, Wand2, X } from "lucide-react";
 import type { Category, Transaction } from "@/lib/types";
 import { CategoryIcon } from '../icons/category-icon';
 import { format } from 'date-fns';
+import { categorizeTransaction } from '@/ai/flows/categorize-transaction-flow';
+import { useToast } from '@/hooks/use-toast';
 
 type Suggestion = {
   transactionId: string;
@@ -27,6 +29,12 @@ export default function RecentTransactions() {
   const [transactions, setTransactions] = React.useState<Transaction[]>(initialTransactions);
   const [suggestion, setSuggestion] = React.useState<Suggestion | null>(null);
   const [isSuggesting, setIsSuggesting] = React.useState<string | null>(null);
+  const [isClient, setIsClient] = React.useState(false);
+  const { toast } = useToast();
+
+  React.useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat("en-US", {
@@ -35,12 +43,21 @@ export default function RecentTransactions() {
     }).format(amount);
   };
 
-  const handleSuggest = (transactionId: string) => {
-    setIsSuggesting(transactionId);
-    setTimeout(() => {
-      setSuggestion({ transactionId, category: 'Shopping' }); // Mock AI suggestion
+  const handleSuggest = async (transaction: Transaction) => {
+    setIsSuggesting(transaction.id);
+    try {
+      const result = await categorizeTransaction({ description: transaction.description });
+      setSuggestion({ transactionId: transaction.id, category: result.category });
+    } catch (e) {
+      console.error(e);
+      toast({
+        variant: "destructive",
+        title: "Suggestion Failed",
+        description: "Could not get a category suggestion. Please try again.",
+      });
+    } finally {
       setIsSuggesting(null);
-    }, 1000);
+    }
   };
 
   const handleAccept = (transactionId: string, category: Category) => {
@@ -75,7 +92,7 @@ export default function RecentTransactions() {
                 <TableCell className="font-medium">{transaction.description}</TableCell>
                 <TableCell>
                   {transaction.category === 'Uncategorized' && suggestion?.transactionId !== transaction.id ? (
-                    <Button variant="outline" size="sm" onClick={() => handleSuggest(transaction.id)} disabled={isSuggesting === transaction.id}>
+                    <Button variant="outline" size="sm" onClick={() => handleSuggest(transaction)} disabled={!!isSuggesting}>
                       <Wand2 className={`mr-2 h-4 w-4 ${isSuggesting === transaction.id ? 'animate-spin' : ''}`} />
                       {isSuggesting === transaction.id ? 'Thinking...' : 'Suggest'}
                     </Button>
@@ -92,7 +109,7 @@ export default function RecentTransactions() {
                     </Badge>
                   )}
                 </TableCell>
-                <TableCell>{format(transaction.date, "PPP")}</TableCell>
+                <TableCell>{isClient ? format(new Date(transaction.date), "PPP") : ""}</TableCell>
                 <TableCell className="text-right">{formatCurrency(transaction.amount)}</TableCell>
               </TableRow>
             ))}
