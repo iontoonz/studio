@@ -17,7 +17,6 @@ import { Check, Wand2, X } from "lucide-react";
 import type { Category, Transaction } from "@/lib/types";
 import { CategoryIcon } from '../icons/category-icon';
 import { format } from 'date-fns';
-import { categorizeTransaction } from '@/ai/flows/categorize-transaction-flow';
 import { useToast } from '@/hooks/use-toast';
 
 type Suggestion = {
@@ -43,21 +42,16 @@ export default function RecentTransactions() {
     }).format(amount);
   };
 
-  const handleSuggest = async (transaction: Transaction) => {
+  const handleSuggest = (transaction: Transaction) => {
     setIsSuggesting(transaction.id);
-    try {
-      const result = await categorizeTransaction({ description: transaction.description });
-      setSuggestion({ transactionId: transaction.id, category: result.category });
-    } catch (e) {
-      console.error(e);
-      toast({
-        variant: "destructive",
-        title: "Suggestion Failed",
-        description: "Could not get a category suggestion. Please try again.",
-      });
-    } finally {
+    // Mocking suggestion delay
+    setTimeout(() => {
+      // A real implementation could use an API call
+      // For this mock, let's suggest a category
+      const suggestedCategory: Category = 'Shopping';
+      setSuggestion({ transactionId: transaction.id, category: suggestedCategory });
       setIsSuggesting(null);
-    }
+    }, 1000);
   };
 
   const handleAccept = (transactionId: string, category: Category) => {
@@ -65,6 +59,10 @@ export default function RecentTransactions() {
       prev.map(t => (t.id === transactionId ? { ...t, category } : t))
     );
     setSuggestion(null);
+    toast({
+        title: "Category Updated",
+        description: `The transaction has been categorized as ${category}.`
+    });
   };
 
   const handleDecline = () => {
