@@ -18,6 +18,7 @@ import type { Category, Transaction } from "@/lib/types";
 import { CategoryIcon } from '../icons/category-icon';
 import { format } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
+import { useHasMounted } from '@/hooks/use-has-mounted';
 
 type Suggestion = {
   transactionId: string;
@@ -28,12 +29,8 @@ export default function RecentTransactions() {
   const [transactions, setTransactions] = React.useState<Transaction[]>(initialTransactions);
   const [suggestion, setSuggestion] = React.useState<Suggestion | null>(null);
   const [isSuggesting, setIsSuggesting] = React.useState<string | null>(null);
-  const [isClient, setIsClient] = React.useState(false);
+  const hasMounted = useHasMounted();
   const { toast } = useToast();
-
-  React.useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat("en-US", {
@@ -107,7 +104,7 @@ export default function RecentTransactions() {
                     </Badge>
                   )}
                 </TableCell>
-                <TableCell>{isClient ? format(new Date(transaction.date), "PPP") : ""}</TableCell>
+                <TableCell>{hasMounted ? format(new Date(transaction.date), "PPP") : ""}</TableCell>
                 <TableCell className="text-right">{formatCurrency(transaction.amount)}</TableCell>
               </TableRow>
             ))}

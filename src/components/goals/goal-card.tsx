@@ -6,6 +6,7 @@ import { Progress } from '@/components/ui/progress';
 import { format } from 'date-fns';
 import * as Icons from 'lucide-react';
 import React from 'react';
+import { useHasMounted } from '@/hooks/use-has-mounted';
 
 interface GoalCardProps {
   goal: Goal;
@@ -13,11 +14,7 @@ interface GoalCardProps {
 
 export function GoalCard({ goal }: GoalCardProps) {
   const { name, currentAmount, targetAmount, targetDate, icon } = goal;
-  const [isClient, setIsClient] = React.useState(false);
-
-  React.useEffect(() => {
-    setIsClient(true);
-  }, []);
+  const hasMounted = useHasMounted();
 
   const progress = (currentAmount / targetAmount) * 100;
 
@@ -45,7 +42,7 @@ export function GoalCard({ goal }: GoalCardProps) {
       </CardContent>
       <CardFooter>
         <p className="text-xs text-muted-foreground">
-          Target: {isClient ? format(new Date(targetDate), "PPP") : ''}
+          Target: {hasMounted ? format(new Date(targetDate), "PPP") : ''}
         </p>
       </CardFooter>
     </Card>

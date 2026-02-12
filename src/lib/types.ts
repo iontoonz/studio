@@ -22,7 +22,7 @@ export const categories: Category[] = [
 
 export type Transaction = {
   id: string;
-  date: Date;
+  date: string;
   description: string;
   amount: number;
   category: Category;
