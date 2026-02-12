@@ -33,12 +33,12 @@ export function MainSidebar() {
         <SidebarMenu>
           {menuItems.map((item) => (
             <SidebarMenuItem key={item.href}>
-                <Link href={item.href} passHref legacyBehavior>
-                    <SidebarMenuButton tooltip={item.label} isActive={pathname === item.href}>
+                <SidebarMenuButton asChild tooltip={item.label} isActive={pathname === item.href}>
+                    <Link href={item.href}>
                         <item.icon />
                         {item.label}
-                    </SidebarMenuButton>
-                </Link>
+                    </Link>
+                </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
         </SidebarMenu>
